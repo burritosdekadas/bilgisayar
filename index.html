@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>De Kadas Family Adventure</title><meta name="robots" content="noindex"><meta name="description" content="Efe Mert ve Yağmur ile iskelet diyarını geç, köyü kurtar, büyük kaleyi geri al! Bilgisayarda fareyle oynanır."><meta property="og:title" content="De Kadas Family Adventure"><meta property="og:description" content="Efe Mert ve Yağmur ile iskelet diyarını geç, köyü kurtar, büyük kaleyi geri al! Bilgisayarda fareyle oynanır."><meta property="og:type" content="website"><meta property="og:url" content="https://burritosdekadas.github.io/bilgisayar/"><meta property="og:image" content="https://burritosdekadas.github.io/bilgisayar/paylasim.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="theme-color" content="#3b1645">
+<meta name="claude:search" content="De Kadas Family Adventure, bilgisayar tarayıcısında fare ve klavyeyle oynanan özgün bir 3D gerçek zamanlı strateji oyunu (RTS). İki kahraman ve iki köpek iskelet diyarının iki ucundan başlar, buluşur, üs kurup savunur, büyük bir kaleyi alır, restoran işletir ve dev iskelet ordusuna karşı son meydan savaşını verir.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--plum:#3b1645;--pink:#d3266f;--mari:#ff9d1c;--teal:#0f8f8a;--bone:#fff3dc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#e9a466;color:var(--bone);font:600 15px/1.4 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{display:block;touch-action:none}
+#gl,#ov{position:fixed;inset:0;width:100%;height:100%}#ov{pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 58%,#2a0b2a55 100%)}
+button{font:800 14px/1.15 Nunito,system-ui,sans-serif;color:var(--bone);border:0;border-radius:10px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
+#top{position:absolute;left:8px;top:8px;right:170px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none!important}
+#top>*{background:var(--plum);border-radius:10px;padding:8px 12px}
+#res{color:#ffc764;font-weight:800}#res svg{vertical-align:-4px;margin-right:5px}
+#cap{font-weight:800}#cap.full{color:#ff9d8a}
+#hud.parti>*:not(#banner){display:none!important}#gec{display:none}#hud.parti.koy>#gec{display:block!important;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);pointer-events:auto;padding:10px 18px}#hud.sahne>*:not(#banner):not(#toast):not(#gec){display:none!important}#gec{background:var(--pink)!important;color:#fff!important}#hud.sahne>#gec{display:block!important;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);pointer-events:auto;padding:10px 18px}#hud.sahne #banner{place-items:start center;padding-top:110px}#hud.parti #banner{place-items:start center;padding-top:14px}
+#go{pointer-events:auto;background:var(--pink)!important}@media(min-width:1100px){#go{position:absolute;left:88px;top:54px}}@media(max-width:1099px){#go{margin-left:84px}}
+#map{position:absolute;right:8px;top:8px;width:154px;height:72px;border-radius:10px;border:3px solid var(--plum);background:#c98a52}
+#opts{position:absolute;right:8px;top:86px;width:154px;display:grid;gap:6px}#opts button{background:var(--plum);padding:0 11px;font-size:13px}
+#heroes{position:absolute;left:8px;top:62px;display:grid;gap:6px;width:62px}
+#heroes button{position:relative;padding:0;height:56px;background:var(--plum);overflow:hidden}
+#heroes button.on{box-shadow:0 0 0 3px var(--mari)}#heroes button.down{filter:grayscale(1) brightness(.6)}
+#heroes svg{width:46px;height:46px;display:block;margin:0 auto}
+#heroes i{position:absolute;left:4px;right:4px;bottom:3px;height:6px;border-radius:3px;background:#0007;overflow:hidden}#heroes i b{display:block;height:100%;background:#5fd068}
+#heroes em{position:absolute;inset:0;display:grid;place-items:center;font:800 17px/1 Nunito,sans-serif;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000;pointer-events:none}#sec{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:16px;background:#1a0620a8}#sec[hidden]{display:none}#sec .card{text-align:center}#sec h2{margin:0 0 8px;font:800 34px/1.1 'Baloo 2',Impact,sans-serif}#sec .big+.big{margin-top:8px;background:#6b3a78}#heroes .t{height:44px;font-size:13px}@media(max-height:720px){#heroes button{min-height:0;height:45px}#heroes svg{width:36px;height:36px}#heroes .t{height:36px;font-size:12px}}
+#heroes .hat{background:#17508a;line-height:1.1}#heroes .atis{background:#c5202c;line-height:1.1}#heroes .atis.acik{box-shadow:0 0 0 3px var(--mari);background:#ff3b3b}
+#skills{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(620px,calc(100% - 16px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#skills button{position:relative;overflow:hidden;background:var(--teal);padding:4px 6px;font-size:13px}
+#skills button.bond{background:var(--pink)}#skills button.fam{grid-column:1/-1;background:#c65f00;min-height:40px}
+#skills button.off{filter:saturate(.35) brightness(.68)}
+#skills button u{position:absolute;inset:0;background:#1a0620a8;transform-origin:left;transform:scaleX(0)}
+#skills button span{position:relative}#skills kbd{font:inherit;opacity:.7;margin-right:5px}
+#toast{position:absolute;left:50%;top:150px;transform:translateX(-50%);width:min(520px,calc(100% - 160px));text-align:center;pointer-events:none!important;background:var(--bone);color:#33113d;border-radius:12px;padding:10px 14px;opacity:0;transition:opacity .25s}
+#toast.on{opacity:1}#toast b{color:#b3135a}
+#panel{position:absolute;left:50%;bottom:172px;transform:translateX(-50%);width:min(460px,calc(100% - 16px));background:var(--plum);border-radius:14px;padding:12px;display:none}
+#panel.on{display:block}#panel h2{font:800 20px 'Baloo 2',Impact,sans-serif;margin:0 0 8px}
+#panel div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#panel button{background:var(--teal);padding:7px;text-align:left}#panel button small{display:block;font:600 13px/1.25 Nunito,sans-serif;opacity:.9}
+#panel button.no{filter:grayscale(.8) brightness(.7)}#panel .x{background:#6b3a78;text-align:center}
+#banner{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none!important;text-align:center;font:800 clamp(34px,8vw,72px)/1.05 'Baloo 2',Impact,sans-serif;color:#fff;text-shadow:0 4px 0 #7a1149,0 0 24px #3b1645;opacity:0;transition:opacity .4s}
+#banner.on{opacity:1}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:max(20px,4vh) 16px;overflow:auto}
+.scr[hidden]{display:none}
+.scr .logo{text-shadow:none}.logo svg{display:block;width:min(94vw,820px);max-height:25vh;margin:-26px auto 0;overflow:visible}
+h1{font:800 clamp(44px,11vw,92px)/1 'Baloo 2',Impact,sans-serif;margin:0;color:#fff}
+.scr p{margin:10px auto 0;max-width:56ch}
+.card{background:var(--plum);border-radius:18px;padding:16px;width:min(560px,100%)}
+.card p{margin:0 0 12px}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.row button{background:#6b3a78}.row button[aria-pressed=true]{background:var(--teal)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.who button{background:#a34420;display:flex;align-items:center;gap:8px;padding:6px 10px;text-align:left;font-size:17px}.who button[data-k=yagmur]{background:#17607a}.who button[aria-pressed=true]{box-shadow:0 0 0 3px var(--mari)}.who img{width:103px;height:120px;flex:none;border-radius:8px}.who small{display:block;font:600 13px/1.25 Nunito,sans-serif}
+.big{width:100%;background:var(--pink);font:800 24px 'Baloo 2',Impact,sans-serif;min-height:56px}
+details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}details ul{margin:4px 0;padding-left:18px}
+#box{position:absolute;border:2px solid #fff;background:#ffffff2a;display:none;pointer-events:none!important}
+@media(min-width:860px){#skills{grid-template-columns:repeat(7,minmax(0,1fr));width:min(1080px,calc(100% - 100px))}#skills button.fam{grid-column:auto}#skills button{min-height:52px}#panel{bottom:72px}}
+@media(max-height:520px){#heroes{grid-template-columns:repeat(2,56px);width:auto}#panel{bottom:8px;z-index:3}#skills{width:min(430px,62%)}#toast{top:62px}}
+@media(max-width:600px){#top{right:172px}#top>*{padding:6px 9px;font-size:13px}#heroes{top:140px}#toast{top:140px;left:78px;right:8px;width:auto;transform:none}}
+#skills{left:78px;bottom:8px;transform:none;width:min(390px,calc(100% - 90px));grid-template-columns:repeat(3,minmax(0,1fr));background:#3b1645d9;border-radius:14px;padding:8px}
+#skills[hidden]{display:none}#skills h2{grid-column:1/-1;margin:0;font:800 18px/1.2 'Baloo 2',Impact,sans-serif}#skills button{min-height:46px}#skills button.fam,#skills button.wide{grid-column:1/-1}
+#panel{left:auto;right:8px;bottom:8px;transform:none;z-index:3}
+#birlik{position:absolute;left:78px;bottom:8px;width:min(390px,calc(100% - 90px));background:#3b1645d9;border-radius:14px;padding:8px 10px;pointer-events:none!important}#birlik[hidden]{display:none}
+#birlik h2{margin:0 0 6px;font:800 18px/1.2 'Baloo 2',Impact,sans-serif}#birlik div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#birlik p{margin:0;background:#6b3a78;border-radius:10px;padding:6px 8px;display:flex;justify-content:space-between;gap:8px;font:800 14px/1.25 Nunito,sans-serif}#birlik p b{color:#ffc764;white-space:nowrap}
+#pause{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:#1a0620b8}#pause[hidden],#pause [hidden]{display:none}
+#pause .box{background:var(--plum);border-radius:18px;padding:18px;width:min(960px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;gap:12px}
+#pause .head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#pause h2{font:800 30px/1.1 'Baloo 2',Impact,sans-serif;margin:0 auto 0 0}
+#pause .head button{padding:0 16px;background:#6b3a78;font-size:15px}#pause .head button[aria-selected=true]{background:var(--teal)}#pause .head #resume{background:var(--pink)}
+#pause .body{scrollbar-color:var(--mari) #52265f;scrollbar-width:thin;padding-right:8px;overflow:auto;min-height:0;-webkit-user-select:text;user-select:text}#pause ul{margin:0;padding-left:20px}#pause li{margin-bottom:7px;max-width:80ch}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}.sk section{background:#52265f;border-radius:14px;padding:12px}.sk .all{grid-column:1/-1}
+.sk h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:800 20px/1.1 'Baloo 2',Impact,sans-serif}.sk h3 svg{width:40px;height:40px;background:var(--plum);border-radius:8px}
+.sk .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));column-gap:24px}
+.sk div.s{padding:7px 0;border-top:1px solid #ffffff2b}.sk .s b{font-size:16px}.sk kbd{display:inline-block;min-width:24px;text-align:center;font:800 13px/22px Nunito,sans-serif;background:var(--teal);border-radius:6px;margin-right:7px}.sk .s em{float:right;font-style:normal;font-weight:800;color:#ffc764}.sk .s p{margin:2px 0 0;line-height:1.35}.sk .s small{display:block;font-size:13px;color:#ffb3d1}
+/* savaş alanı açık kalsın: yetenekler altta tek ince şerit, seçim sayısı üstünde tek satır */
+#skills{bottom:3px;width:min(1000px,calc(100% - 138px));grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:4px;border-radius:10px;background:#3b164599}
+#skills h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#skills button,#skills button.fam,#skills button.wide{grid-column:auto;min-height:36px;height:36px;padding:2px 4px;font-size:12.5px;line-height:1.05;border-radius:7px}#skills kbd{margin-right:4px}
+#birlik{width:auto;max-width:calc(100% - 86px);padding:3px 5px;border-radius:9px;background:#3b164599;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+#birlik h2{margin:0 2px;font:800 12.5px/1.3 Nunito,sans-serif}#birlik div{display:contents}#birlik p{padding:1px 5px;border-radius:7px;gap:4px;font-size:12px;background:#6b3a78cc}
+#toast{top:60px;padding:6px 14px;font-size:14px}
+@media(max-width:900px){#skills{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#skills.tek{width:200px;grid-template-columns:1fr}
+@media(prefers-reduced-motion:reduce){#toast,#banner{transition:none}}
+</style></head><body>
+<canvas id="gl"></canvas><canvas id="ov"></canvas>
+<div id="hud" hidden><button id="gec">Kutlamayı geç</button>
+ <div id="top"><div id="res"></div><div id="cap" title="Askerin ve en fazla alabileceğin asker"></div><div id="obj"></div><button id="go" hidden>Dalgayı başlat</button></div>
+ <canvas id="map" aria-label="Küçük harita"></canvas>
+ <div id="opts"><button id="auto"></button><button id="snd"></button><button id="mus"></button><button id="stop">Duraklat</button></div>
+ <div id="heroes"></div><div id="banner"></div><div id="toast" role="status"></div>
+ <div id="panel"></div><div id="skills"></div><div id="birlik" role="status" hidden></div><div id="box"></div>
+</div>
+<section class="scr" id="intro"><div><h1 class="logo" aria-label="De Kadas Family Adventure"><svg viewBox="0 0 980 226" aria-hidden="true"><defs>
+<linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fffbe8"/><stop offset=".55" stop-color="#ffd76a"/><stop offset="1" stop-color="#ff8a1c"/></linearGradient>
+<path id="lgP" d="M100 136Q490 74 880 136"/>
+<g id="lgF"><g fill="#ff7a00"><circle r="8" cx="0" cy="-10"/><circle r="8" cx="9.500" cy="-3"/><circle r="8" cx="6" cy="8"/><circle r="8" cx="-6" cy="8"/><circle r="8" cx="-9.500" cy="-3"/></g><circle r="8.500" fill="#ffb52e"/><circle r="4" fill="#d3266f"/></g>
+<g id="lgE"><g fill="#d3266f"><circle r="6.500" cy="-9"/><circle r="6.500" cx="8.500" cy="-3"/><circle r="6.500" cx="5.500" cy="7"/><circle r="6.500" cx="-5.500" cy="7"/><circle r="6.500" cx="-8.500" cy="-3"/></g><circle r="9" fill="#260b33"/><circle r="3" cx="-2" cy="-2" fill="#7ff0e6"/></g>
+<g id="lgS"><path d="M0-56C-36-56-50-32-49-8C-48 8-42 17-32 22L-30 42Q-29 51-20 51H20Q29 51 30 42L32 22C42 17 48 8 49-8C50-32 36-56 0-56Z" fill="#fff6e0" stroke="#3b1645" stroke-width="7" stroke-linejoin="round"/>
+<use href="#lgE" x="-20" y="-3"/><use href="#lgE" x="20" y="-3"/><path d="M0 25C-9 18-7 11-2.500 12.500L0 15L2.500 12.500C7 11 9 18 0 25Z" fill="#3b1645"/>
+<path d="M-23 36Q0 43 23 36M-15 32V44M-7.500 34V46M0 35V47M7.500 34V46M15 32V44" fill="none" stroke="#3b1645" stroke-width="3" stroke-linecap="round"/>
+<g fill="#17b5ae"><circle cx="-37" cy="13" r="3"/><circle cx="37" cy="13" r="3"/><circle cx="-12" cy="-24" r="2.600"/><circle cx="12" cy="-24" r="2.600"/><path d="M0-36l5 8-5 8-5-8z"/></g>
+<use href="#lgF" x="-27" y="-46" transform="translate(0 0)"/><use href="#lgF" x="27" y="-46"/><use href="#lgF" x="0" y="-55"/></g>
+<g id="lgB"><path d="M-64 0H64" stroke="#3b1645" stroke-width="20" stroke-linecap="round"/><g fill="#fff6e0" stroke="#3b1645" stroke-width="5"><circle cx="-66" cy="-8" r="10"/><circle cx="-66" cy="8" r="10"/><circle cx="66" cy="-8" r="10"/><circle cx="66" cy="8" r="10"/></g><path d="M-66 0H66" stroke="#fff6e0" stroke-width="12"/></g></defs>
+<use href="#lgB" transform="translate(290 180) rotate(24)"/><use href="#lgB" transform="translate(290 180) rotate(-24)"/><use href="#lgB" transform="translate(690 180) rotate(24)"/><use href="#lgB" transform="translate(690 180) rotate(-24)"/>
+<g text-anchor="middle" font-size="98" stroke-linejoin="round"><text fill="#3b1645" stroke="#3b1645" stroke-width="26" dy="7"><textPath href="#lgP" startOffset="50%">De Kadas Family</textPath></text><text fill="#d3266f" stroke="#d3266f" stroke-width="13" dy="3"><textPath href="#lgP" startOffset="50%">De Kadas Family</textPath></text><text fill="url(#lg1)"><textPath href="#lgP" startOffset="50%">De Kadas Family</textPath></text></g>
+<path d="M262 164l44-8v52l-44 10 14-27zM718 164l-44-8v52l44 10-14-27z" fill="#0c7d78" stroke="#3b1645" stroke-width="6" stroke-linejoin="round"/><path d="M300 152Q490 134 680 152V204Q490 186 300 204Z" fill="#17b5ae" stroke="#3b1645" stroke-width="7" stroke-linejoin="round"/>
+<path id="lgR" d="M300 192Q490 174 680 192" fill="none"/><text text-anchor="middle" font-size="42" letter-spacing="9" fill="#fff6e0" stroke="#3b1645" stroke-width="7" paint-order="stroke" stroke-linejoin="round"><textPath href="#lgR" startOffset="50%">ADVENTURE</textPath></text>
+<use href="#lgS" transform="translate(76 122) rotate(-9)"/><use href="#lgS" transform="translate(904 122) rotate(9)"/><use href="#lgF" x="312" y="152"/><use href="#lgF" x="668" y="152"/></svg></h1></div>
+ <div class="card"><p>Ölüm Valisi Şehitler Yolu'nu kesti ve aileyi ayırdı. Kaleye ulaşın, klanı birleştirin, Korku Meleği'ni yenip mezarlığı alın, Gustavo'nun köyünü Ölüler Günü'nde savunun. Sonra eski taco ve burrito merkezi olan büyük kaleyi Ölüm Valisi'nden geri alıp Burritos de Kadas'ı açın.</p>
+ <p style="margin-bottom:6px;font-weight:800">Kiminle oynamak istiyorsun?</p><div class="who" id="who"></div>
+ <div class="row" id="diff"><button data-d="0.7">Kolay</button><button data-d="1" aria-pressed="true">Normal</button><button data-d="1.35">Zor</button></div>
+ <button class="big" id="play">Yola çık</button><button class="big" id="cont" hidden style="background:var(--teal);margin-top:8px"></button>
+ <details><summary>Nasıl oynanır?</summary><ul>
+ <li>Sol tık: yalnız seçer. Karaktere, birliğe veya binaya tıkla. Boş yere tıklarsan seçim kalkar.</li>
+ <li>Sağ tık: seçtiklerini yönetir. Yere tıklarsan oraya ilerler, yolda düşman çıkarsa savaşır. Düşmana tıklarsan ona saldırır.</li>
+ <li>Geri çekilme: savaşırken düşmandan uzak bir yere sağ tıkla.</li>
+ <li>Yetenekler: karaktere tıklayınca sol altta açılır. Tıkladığın yetenek, karakterin o an saldırdığı hedefe (kırmızı ok) gider.</li>
+ <li>Sol tuşla sürükle: birden fazla birlik seç. Birliğe çift tıkla: aynı türün hepsini seç (bütün okçular gibi). Kaç asker seçtiğin sol altta yazar. Esc: seçimi bırak.</li>
+ <li>Askerler kendiliğinden saldırır: kılıçlı, mızraklı ve süvari 4 m yakındaki düşmana. Okçu ve yeniçeri, 10 m yakına giren düşmana yerinden ateş eder; yeniçeri düşman 2 m yakınına gelince kılıcını çeker. Efe Mert ya da Yağmur yakınlarında (5 m, okçu ve yeniçeriler 8 m) savaşırsa onlar da katılır. Vurulan birlik karşılık verir. Uzaktakine saldırtmak için düşmana sağ tıkla.</li>
+ <li>Toplu ilerlerken düzen: önde ortada Efe Mert ve Yağmur, sonra mızrakçılar, süvariler, kılıçlılar, yeniçeriler, en arkada okçular.</li>
+ <li>Harita: fareyi ekranın kenarına götür ya da sağ tuşla tutup sürükle. Ok tuşları ve küçük harita da çalışır. Tekerlek yakınlaştırır, tekerleğe basıp sürüklemek döndürür.</li>
+ <li>Gitmediğiniz yerler soluk görünür, yaklaştıkça açılır.</li>
+ <li>Savunma hattı (G tuşu ya da soldaki mavi düğme): bütün ordu bulunduğun bölüme göre dizilir. Köyde meydanın çevresinde çember kurulur, kalelerde yüzünüz düşmana döner; yakın dövüşçüler önde, okçular arkada durur.</li>
+ <li>"+" işaretli arsalara bina kur, binaya tıklayıp birlik eğit. Tapınakları tutmak gelirini artırır.</li>
+ <li>Mızrak süvariyi, süvari okçuyu, okçu mızrağı yener.</li>
+ <li>Yeniçeriler kışlada yetişir: uzaktaki düşmana tüfekle ateş eder, yanına gelene kılıç çeker.</li>
+ <li>Pembe yetenekler bağ yetenekleridir: ilgili kahramanlar yakın olmalı.</li>
+ <li>P tuşu ya da sağ üstteki Duraklat düğmesi oyunu durdurur. Tam ekran düğmesi oyunu bütün ekrana yayar; Esc ile çıkarsın. Orada bütün yetenekleri okuyabilirsin.</li>
+ <li>Tuşlar: 1-4 kahraman, 5 ordu, 6 herkes, Q W E yetenek, R dördüncü yetenek (Efe Mert: Dönen Pala, Yağmur: Şifa Yağmuru), A S D bağ, F Aile Bağı.</li>
+ <li>Son savaşta Ölüm Valisi kalkanı varken çok az yaralanır. Kalkanı Aile Bağı kırar: dört kahramanı onun yanında toplayıp F'ye bas, sonra saldır. Yerde parlayan işaretler büyü geleceğini gösterir, oradan çekil. Canı yarıya inince geri çekilip iskelet trollerle ve ikinci bir orduyla döner.</li>
+ <li>Savaşta her hedefe aynı anda birkaç kişi vurur, kalanlar arkada sıra bekler. Kahramanın gövdesine tıklamak onu her zaman kalabalığın içinden seçer.</li>
+ <li>Cehennemin Kapısı (seçmeli son bölüm): Ölüm Valisi'ni yenince oyunu bitirebilir ya da devam edebilirsin. Büyük kalenin aşağısındaki Eski Kent Merkezi'nde önce surun kuzeydeki kapısını kır. Surların üstündeki okçular 2 metre yaklaşana ya da kendilerini vurana ok atar. İçeride önce okçu çıkaran büyük mezarı, sonra Cehennemin Kapısı'nı yık; kapı yıkılınca bütün düşmanlar ölür. Kentteki iskeletler öncekilerden 2 kat güçlüdür. Burada düşen kahraman 4 dakika sonra büyük kaleden döner.</li>
+ <li>Kent kurtulunca at arabası 2 dakikada bir Burritos de Kadas'a malzeme taşır: yemek ve altın gelir, bütün ordu iyileşir. Asker sınırı 216'ya çıkar. 10 dakika sonra son Ölüler Günü başlar; büyük kale ya da kent merkezi düşerse kaybedersin. Birlikleri seçip G'ye basarsan yalnız seçtiklerin dizilir, böylece orduyu ikiye bölebilirsin.</li>
+ <li>Yolda: tapınağı al, mağaraya sağ tıklayıp yık, kaleye ulaş. Klan birleşince sürenin dolmasını beklemeden ordunu hazırla; iskeletler ahşap kapıyı kıracak.</li>
+ <li>Pazar yeri: "+" arsaya 150 altına kurulur, saniyede 2 altın kazandırır. Pazara tıklayıp iki kez büyütebilirsin: saniyede 3,5 ve 5 altın. En fazla 3 pazar kurulur.</li>
+ <li>Altın birikirse gelir yavaşlar: 1000 altından sonra yarıya, 2000 altından sonra çeyreğe iner. Harcayınca yine hızlanır. Savaşta kazandığın altın azalmaz.</li>
+ <li>Ahşap kapı: klan birleşince orduyu seçip kapıya sağ tıklarsan kapıyı sen kırarsın. Beklersen iskeletler kırıp saldırır. Köy yolunu açmak için çitin arkasındaki Korku Meleği'ni öldür (yerinden ayrılmaz; göğe yükselip pembe halkaya iner, halkadan kaç), sonra askerlerinle siyah bayrağın yanında dur.</li>
+ <li>Meksika köyü: turuncu savaşçı evinden Meksikalı savaşçı yetiştir, "+" arsalara kule ve kışla kur. Ölüler Günü'nde köy meydanı düşerse kaybedersin. Sonra köy lideri Gustavo ve ordusuyla büyük kaleyi kuşatın.</li>
+ <li>Atış serbest (T tuşu ya da soldaki kırmızı düğme): bir kez bas, kimseyi seçmene gerek yok. Herkes 20 metre çevredeki bütün düşmanlar ölene kadar savaşır, sonra yerine döner. Yeni emir verdiğin birlik senin emrini dinler.</li>
+  <li>Gustavo köyde tanışınca size katılır: soldaki resminden ya da 7 tuşuyla seç, Q ile desenli sombrerosunu fırlat.</li>
+ <li>Büyük kaleyi kalabalık bir iskelet ordusu korur. Surları yıkınca Ölüm Valisi avluya iner. Yeri en çok üç yöne yarar: çatlaktan kemik dikenler çıkmadan yana kaç. Onu öldürünce bayraklarımız dikilir.</li>
+ <li>Büyük kale alınınca Burritos de Kadas açılır. Aşçı yetiştirip restorana yolla, kalenin önüne okçu kuleleri dik. 5 dakika sonra Ölüm Valisi dirilip daha büyük bir orduyla gelir; kale düşerse oyun biter.</li>
+ <li>Oyun, klan birleşince, köyde, kuşatmadan önce, büyük kalede ve kent bölümlerinde kendini bu bilgisayara kaydeder.</li></ul></details></div>
+</section>
+<div id="pause" role="dialog" aria-modal="true" aria-label="Oyun duraklatıldı" hidden><div class="box"><div class="head"><h2>Oyun duraklatıldı</h2><button id="tabS" role="tab">Yetenekler</button><button id="tabH" role="tab">Nasıl oynanır?</button><button id="resume">Devam et</button></div><div class="body" tabindex="0"><div class="sk" id="skList"></div><div id="how" hidden></div></div></div></div>
+<div id="sec" role="dialog" aria-modal="true" aria-label="Oyuna devam et ya da bitir" hidden><div class="card"><h2>Ölüm Valisi yenildi!</h2><p>Büyük kale güvende. İstersen zaferi burada kutla. İstersen devam et: kalenin aşağısındaki Eski Kent Merkezi'nde Cehennemin Kapısı açıldı. Kenti kurtarırsan oradan gelen malzemeyle bütün Şehitler diyarı doyacak.</p><button class="big" id="secD">Devam et: Cehennemin Kapısı</button><button class="big" id="secB">Burada bitir ve kutla</button></div></div>
+<section class="scr" id="end" hidden style="justify-content:center;gap:20px"><h1 id="endT"></h1><div class="card"><p id="endP"></p><button class="big" id="again">Yeniden oyna</button></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="veri-1.js?v=3a7d0abf4a"></script><script src="veri-2.js?v=aeaca77ef8"></script><script src="veri-3.js?v=32a84d9d3d"></script><script src="oyun.js?v=41b70f45ea"></script><script>
+// masaüstüne simge: Chrome ve Edge'de tek tuş, ötekilerde kısa tarif. Simgeden açılınca tuş çıkmaz
+(()=>{const play=document.getElementById('play');if(!play)return;
+ if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const mob=/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
+ const b=document.createElement('button');b.className='big';b.type='button';b.id='indirBtn';b.style.cssText='background:#ff9d1c;color:#33113d;margin-top:8px';
+ if(mob){b.textContent='Telefon sürümünü aç';b.onclick=()=>location.href='https://burritosdekadas.github.io/oyun/';const n=document.createElement('p');n.textContent='Bu sürüm bilgisayar içindir, fare ve klavyeyle oynanır.';n.style.cssText='font-weight:800;margin:8px 0 0';play.before(n,b);return}
+ if(matchMedia('(display-mode: standalone)').matches)return;
+ let sor=null;b.textContent='Masaüstüne indir (simgeyle aç)';play.after(b);
+ const not=document.createElement('p');not.hidden=true;not.id='indirNot';not.setAttribute('role','status');not.style.cssText='margin:8px 0 0;font-weight:800;text-align:left';b.after(not);
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();sor=e});
+ addEventListener('appinstalled',()=>{b.hidden=true;not.hidden=false;not.textContent='Tamam! Simge yüklendi. Bundan sonra oyunu simgeden aç, yenilikler kendiliğinden gelir.'});
+ b.onclick=async()=>{b.blur();if(sor){const s=sor;sor=null;s.prompt();await s.userChoice;return}
+  const u=navigator.userAgent;not.hidden=false;
+  not.textContent=/Edg\//.test(u)?'Sağ üstteki üç noktaya tıkla, Uygulamalar bölümünden bu siteyi uygulama olarak yükle.':/Firefox\//.test(u)?'Bu tarayıcı simge eklemiyor. Bu adresi Chrome ya da Edge ile açıp aynı tuşa bas.':/Chrome\//.test(u)?'Adres çubuğunun sağındaki yükle işaretine tıkla. Yoksa sağ üstteki üç nokta menüsünden sayfayı uygulama olarak yükle. Simge zaten varsa oyunu oradan aç.':/Safari\//.test(u)?'Üst menüden Dosya, sonra Dock\'a Ekle\'yi seç.':'Bu adresi Chrome ya da Edge ile açıp aynı tuşa bas.'}})();
+</script></body></html>
