@@ -19,7 +19,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #res{color:#ffc764;font-weight:800}#res svg{vertical-align:-4px;margin-right:5px}
 #cap{font-weight:800}#cap.full{color:#ff9d8a}
 #hud.parti>*:not(#banner){display:none!important}#gec{display:none}#hud.parti.koy>#gec{display:block!important;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);pointer-events:auto;padding:10px 18px}#hud.sahne>*:not(#banner):not(#toast):not(#gec){display:none!important}#gec{background:var(--pink)!important;color:#fff!important}#hud.sahne>#gec{display:block!important;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);pointer-events:auto;padding:10px 18px}#hud.sahne #banner{place-items:start center;padding-top:110px}#hud.parti #banner{place-items:start center;padding-top:14px}
-#go{pointer-events:auto;background:var(--pink)!important}@media(min-width:1100px){#go{position:absolute;left:88px;top:54px}}@media(max-width:1099px){#go{margin-left:84px}}
+#go{pointer-events:auto;background:var(--pink)!important}@media(max-width:1099px){#go{margin-left:84px}}@media(min-width:1100px){#go{padding:8px 14px;box-shadow:0 0 0 2px #ffd05a;animation:goNab 1.8s ease-in-out infinite}#go:hover{filter:brightness(1.12)}#go b{color:#ffe08a}}@keyframes goNab{50%{box-shadow:0 0 0 2px #ffd05a,0 0 16px 3px #ffd05a99}}@media(prefers-reduced-motion:reduce){#go{animation:none}}
 #map{position:absolute;right:8px;top:8px;width:154px;height:72px;border-radius:10px;border:3px solid var(--plum);background:#c98a52}
 #opts{position:absolute;right:8px;top:86px;width:154px;display:grid;gap:6px}#opts button{background:var(--plum);padding:0 11px;font-size:13px}
 #heroes{position:absolute;left:8px;top:62px;display:grid;gap:6px;width:62px}
@@ -95,7 +95,7 @@ details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}d
 #hud #hk #skills[hidden]{display:none}#hud #hk #skills.tek{grid-template-columns:1fr}
 #hud #hk #skills button{pointer-events:auto;grid-column:auto;height:34px;min-height:0;padding:1px 5px;font-size:12.5px;line-height:1.05;border-radius:8px}
 #hk #skills button span{display:flex;align-items:center;gap:5px;text-align:left}#hk #skills kbd{flex:none;min-width:18px;margin:0;text-align:center;font:800 11.5px/18px Nunito,sans-serif;background:#0005;border-radius:5px;opacity:1}
-#hud:has(#hk:not([hidden])) #go{position:absolute;left:348px;top:132px;margin:0}
+@media(max-width:1099px){#hud:has(#hk:not([hidden])) #go{position:absolute;left:348px;top:132px;margin:0}}
 @media(max-width:1050px){#hk{width:220px}#hk img{width:56px;height:56px}#hud:has(#hk:not([hidden])) #toast{left:308px;right:174px;width:auto;transform:none}}
 @media(max-width:600px){#hk{top:140px;width:200px}}
 /* düğmelerde fotoğraf, seviye rozeti */
@@ -103,6 +103,12 @@ details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}d
 #heroes .sv{position:absolute;right:3px;top:3px;min-width:17px;padding:0 3px;border-radius:6px;background:#3b1645d9;color:#ffd05a;font:800 12px/17px Nunito,sans-serif;text-align:center;text-decoration:none}#heroes .sv:empty{display:none}
 #skList h3 .yz{width:46px;height:46px;border-radius:9px;object-fit:cover;object-position:center top;flex:none}
 #hk .sev{display:flex;align-items:center;gap:6px;margin-top:4px;font:800 12px/1.2 Nunito,sans-serif;color:#ffd05a}#hk .sev s{flex:1;height:5px;border-radius:3px;background:#0007;overflow:hidden}#hk .sev s u{display:block;height:100%;background:#ffd05a}
+/* bölüm yıldızları ve güç seçimi */
+.yil{text-align:center;font:700 14px/1.45 Nunito,sans-serif;color:#fff3dc}.yil[hidden]{display:none}.yil b{display:block;font:800 19px/1.2 'Baloo 2',Nunito,sans-serif}.yil .yl{font-size:34px;line-height:1.15;color:#ffd05a;letter-spacing:4px}.yil .yl s{color:#fff3dc38;text-decoration:none}.yil span{display:block}.yil .ok::before{content:'✓ ';color:#7fe08a}.yil .yok{opacity:.72}.yil .yok::before{content:'✕ ';color:#ff9a9a}
+#yil{position:absolute;left:50%;top:137px;transform:translateX(-50%);width:min(330px,calc(100% - 24px));padding:9px 14px 11px;border-radius:14px;background:#3b1645ee;box-shadow:0 0 0 2px #ffd05a;pointer-events:auto;cursor:pointer;z-index:2}
+#yilS,#secY{margin:0 0 12px}#yilT table{width:100%;border-collapse:collapse;font-size:14px}#yilT td,#yilT th{padding:3px 6px;text-align:center;white-space:nowrap}#yilT td:first-child{text-align:left;white-space:normal}#yilT i{font-style:normal;color:#ffd05a}
+#gucS{margin-top:7px;padding-top:6px;border-top:1px solid #fff3dc40}#gucS[hidden]{display:none}#gucS p{margin:0 0 5px;font:800 14px/1.25 Nunito,sans-serif;color:#ffd05a}#gucS button{display:block;width:100%;min-height:42px;margin-top:5px;padding:5px 9px;border-radius:9px;text-align:left;background:#8a5a12;box-shadow:inset 0 0 0 1px #ffd05a;pointer-events:auto;font:800 14px/1.2 Nunito,sans-serif}#gucS button:hover{background:#a56d18}#gucS button em{display:block;font:600 12px/1.25 Nunito,sans-serif;color:#fff3dc}
+#heroes .gucV .sv{background:#ffd05a;color:#3b1645;animation:gucP 1.2s ease-in-out infinite}@keyframes gucP{50%{box-shadow:0 0 0 3px #ffd05a88}}@media(prefers-reduced-motion:reduce){#heroes .gucV .sv{animation:none}}
 /* birlik grupları */
 #grup{position:absolute;left:78px;bottom:44px;display:flex;gap:5px}#grup[hidden]{display:none}
 #grup button{min-height:32px;height:32px;padding:0 9px;border-radius:9px;background:#3b1645d9;font-size:13px;display:flex;align-items:center;gap:6px}
@@ -120,7 +126,7 @@ details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}d
  <div id="top"><div id="res"></div><div id="cap" title="Askerin ve en fazla alabileceğin asker"></div><div id="obj"></div><button id="go" hidden>Dalgayı başlat</button></div>
  <canvas id="map" aria-label="Küçük harita"></canvas>
  <div id="opts"><button id="auto"></button><button id="snd"></button><button id="mus"></button><button id="stop">Duraklat</button></div>
- <div id="heroes"></div><div id="banner"></div><div id="toast" role="status"></div>
+ <div id="heroes"></div><div id="banner"></div><div id="toast" role="status"></div><div id="yil" class="yil" role="status" title="Kapatmak için tıkla" hidden></div>
  <div id="panel"></div><div id="skills"></div><div id="birlik" role="status" hidden></div><div id="box"></div><div id="grup" hidden></div><div id="ders" role="status" hidden></div>
 </div>
 <section class="scr" id="intro"><div><h1 class="logo" aria-label="De Kadas Family Adventure"><svg viewBox="0 0 980 226" aria-hidden="true"><defs>
@@ -180,10 +186,10 @@ details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}d
  <li>Oyun, klan birleşince, köyde, kuşatmadan önce, büyük kalede ve kent bölümlerinde kendini bu bilgisayara kaydeder.</li></ul></details></div>
 </section>
 <div id="pause" role="dialog" aria-modal="true" aria-label="Oyun duraklatıldı" hidden><div class="box"><div class="head"><h2>Oyun duraklatıldı</h2><button id="tabS" role="tab">Yetenekler</button><button id="tabH" role="tab">Nasıl oynanır?</button><button id="resume">Devam et</button></div><div id="ayar"><label>Ses <input type="range" id="ayS" min="0" max="100" aria-label="Ses düzeyi"></label><label>Müzik <input type="range" id="ayM" min="0" max="100" aria-label="Müzik düzeyi"></label><button id="dersAc">Öğreticiyi baştan aç</button><button id="dayanB2" hidden>Dayanmayı bitir</button></div><div class="body" tabindex="0"><div class="sk" id="skList"></div><div id="how" hidden></div></div></div></div>
-<div id="sec" role="dialog" aria-modal="true" aria-label="Oyuna devam et ya da bitir" hidden><div class="card"><h2>Ölüm Valisi yenildi!</h2><p>Büyük kale güvende. İstersen zaferi burada kutla. İstersen devam et: kalenin aşağısındaki Eski Kent Merkezi'nde Cehennemin Kapısı açıldı. Kenti kurtarırsan oradan gelen malzemeyle bütün Şehitler diyarı doyacak.</p><button class="big" id="secD">Devam et: Cehennemin Kapısı</button><button class="big" id="secB">Burada bitir ve kutla</button></div></div>
-<section class="scr" id="end" hidden style="justify-content:center;gap:20px"><h1 id="endT"></h1><div class="card"><p id="endP"></p><div id="rekorS" hidden></div><button class="big" id="again">Yeniden oyna</button></div></section>
+<div id="sec" role="dialog" aria-modal="true" aria-label="Oyuna devam et ya da bitir" hidden><div class="card"><h2>Ölüm Valisi yenildi!</h2><p>Büyük kale güvende. İstersen zaferi burada kutla. İstersen devam et: kalenin aşağısındaki Eski Kent Merkezi'nde Cehennemin Kapısı açıldı. Kenti kurtarırsan oradan gelen malzemeyle bütün Şehitler diyarı doyacak.</p><div id="secY" class="yil"></div><button class="big" id="secD">Devam et: Cehennemin Kapısı</button><button class="big" id="secB">Burada bitir ve kutla</button></div></div>
+<section class="scr" id="end" hidden style="justify-content:center;gap:20px"><h1 id="endT"></h1><div class="card"><p id="endP"></p><div id="yilS" class="yil" hidden></div><div id="rekorS" hidden></div><button class="big" id="again">Yeniden oyna</button></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="veri-1.js?v=3421869fe4"></script><script src="veri-2.js?v=f0024a3d34"></script><script src="veri-3.js?v=e32708a0b0"></script><script src="veri-4.js?v=5cd8621155"></script><script src="veri-5.js?v=2093045f4c"></script><script src="oyun.js?v=ff3fb77cff"></script><script>
+<script src="veri-1.js?v=3421869fe4"></script><script src="veri-2.js?v=f0024a3d34"></script><script src="veri-3.js?v=e32708a0b0"></script><script src="veri-4.js?v=5cd8621155"></script><script src="veri-5.js?v=2093045f4c"></script><script src="oyun.js?v=59ef539663"></script><script>
 // masaüstüne simge: Chrome ve Edge'de tek tuş, ötekilerde kısa tarif. Simgeden açılınca tuş çıkmaz
 (()=>{const play=document.getElementById('play');if(!play)return;
  if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
