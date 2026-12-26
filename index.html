@@ -20,7 +20,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #cap{font-weight:800}#cap.full{color:#ff9d8a}
 #hud.parti>*:not(#banner){display:none!important}#gec{display:none}#hud.parti.koy>#gec{display:block!important;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);pointer-events:auto;padding:10px 18px}#hud.sahne>*:not(#banner):not(#toast):not(#gec){display:none!important}#gec{background:var(--pink)!important;color:#fff!important}#hud.sahne>#gec{display:block!important;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);pointer-events:auto;padding:10px 18px}#hud.sahne #banner{place-items:start center;padding-top:110px}#hud.parti #banner{place-items:start center;padding-top:14px}
 #go{pointer-events:auto;background:var(--pink)!important}@media(max-width:1099px){#go{margin-left:84px}}@media(min-width:1100px){#go{padding:8px 14px;box-shadow:0 0 0 2px #ffd05a;animation:goNab 1.8s ease-in-out infinite}#go:hover{filter:brightness(1.12)}#go b{color:#ffe08a}}@keyframes goNab{50%{box-shadow:0 0 0 2px #ffd05a,0 0 16px 3px #ffd05a99}}@media(prefers-reduced-motion:reduce){#go{animation:none}}
-#map{position:absolute;right:8px;top:8px;width:154px;height:72px;border-radius:10px;border:3px solid var(--plum);background:#c98a52}
+#map{position:absolute;right:8px;top:8px;width:172px;height:72px;border-radius:10px;border:3px solid var(--plum);background:#c98a52}
 #opts{position:absolute;right:8px;top:86px;width:154px;display:grid;gap:6px}#opts button{background:var(--plum);padding:0 11px;font-size:13px}
 #heroes{position:absolute;left:8px;top:62px;display:grid;gap:6px;width:62px}
 #heroes button{position:relative;padding:0;height:56px;background:var(--plum);overflow:hidden}
@@ -192,7 +192,7 @@ details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}d
 <div id="sec" role="dialog" aria-modal="true" aria-label="Oyuna devam et ya da bitir" hidden><div class="card"><h2>Ölüm Valisi yenildi!</h2><p>Büyük kale güvende. İstersen zaferi burada kutla. İstersen devam et: kalenin aşağısındaki Eski Kent Merkezi'nde Cehennemin Kapısı açıldı. Kenti kurtarırsan oradan gelen malzemeyle bütün Şehitler diyarı doyacak.</p><div id="secY" class="yil"></div><button class="big" id="secD">Devam et: Cehennemin Kapısı</button><button class="big" id="secB">Burada bitir ve kutla</button></div></div>
 <section class="scr" id="end" hidden style="justify-content:center;gap:20px"><h1 id="endT"></h1><div class="card"><p id="endP"></p><div id="yilS" class="yil" hidden></div><div id="rekorS" hidden></div><button class="big" id="again">Yeniden oyna</button></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="veri-1.js?v=3421869fe4"></script><script src="veri-2.js?v=f0024a3d34"></script><script src="veri-3.js?v=e32708a0b0"></script><script src="veri-4.js?v=5cd8621155"></script><script src="veri-5.js?v=2093045f4c"></script><script src="oyun.js?v=032809442f"></script><script>
+<script src="veri-1.js?v=3421869fe4"></script><script src="veri-2.js?v=f0024a3d34"></script><script src="veri-3.js?v=e32708a0b0"></script><script src="veri-4.js?v=5cd8621155"></script><script src="veri-5.js?v=2093045f4c"></script><script src="oyun.js?v=604d423536"></script><script>
 // masaüstüne simge: Chrome ve Edge'de tek tuş, ötekilerde kısa tarif. Simgeden açılınca tuş çıkmaz
 (()=>{const play=document.getElementById('play');if(!play)return;
  if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
