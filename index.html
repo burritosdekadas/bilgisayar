@@ -82,6 +82,37 @@ details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}d
 @media(max-width:900px){#skills{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #skills.tek{width:200px;grid-template-columns:1fr}
 @media(prefers-reduced-motion:reduce){#toast,#banner{transition:none}}
+/* sol üst kahraman kartı: fotoğraf, can, altında yetenekler */
+#hk{position:absolute;left:78px;top:62px;width:270px;background:#3b1645c4;border-radius:13px;padding:7px;pointer-events:none!important}
+#hk[hidden]{display:none}
+#hk .us{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+#hk img{width:74px;height:74px;object-fit:cover;object-position:center top;border-radius:11px;background:#ffe9bd;flex:none;display:block}
+#hk .us>div{flex:1;min-width:0}#hk .us b{display:block;font:800 21px/1.1 'Baloo 2',Nunito,sans-serif;color:#fff3dc}
+#hk .us i{display:block;height:9px;margin-top:5px;border-radius:5px;background:#0007;overflow:hidden}#hk .us u{display:block;height:100%;background:#5fd068}
+#hk .us em{display:block;margin-top:3px;font:800 12px/1.2 Nunito,sans-serif;color:#fff3dc}
+#hud #hk #skills{position:static;transform:none;display:grid;width:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0;background:none;pointer-events:none!important}
+#hud #hk #skills[hidden]{display:none}#hud #hk #skills.tek{grid-template-columns:1fr}
+#hud #hk #skills button{pointer-events:auto;grid-column:auto;height:34px;min-height:0;padding:1px 5px;font-size:12.5px;line-height:1.05;border-radius:8px}
+#hk #skills button span{display:flex;align-items:center;gap:5px;text-align:left}#hk #skills kbd{flex:none;min-width:18px;margin:0;text-align:center;font:800 11.5px/18px Nunito,sans-serif;background:#0005;border-radius:5px;opacity:1}
+#hud:has(#hk:not([hidden])) #go{position:absolute;left:348px;top:132px;margin:0}
+@media(max-width:1050px){#hk{width:220px}#hk img{width:56px;height:56px}#hud:has(#hk:not([hidden])) #toast{left:308px;right:174px;width:auto;transform:none}}
+@media(max-width:600px){#hk{top:140px;width:200px}}
+/* düğmelerde fotoğraf, seviye rozeti */
+#heroes button img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block;pointer-events:none}
+#heroes .sv{position:absolute;right:3px;top:3px;min-width:17px;padding:0 3px;border-radius:6px;background:#3b1645d9;color:#ffd05a;font:800 12px/17px Nunito,sans-serif;text-align:center;text-decoration:none}#heroes .sv:empty{display:none}
+#skList h3 .yz{width:46px;height:46px;border-radius:9px;object-fit:cover;object-position:center top;flex:none}
+#hk .sev{display:flex;align-items:center;gap:6px;margin-top:4px;font:800 12px/1.2 Nunito,sans-serif;color:#ffd05a}#hk .sev s{flex:1;height:5px;border-radius:3px;background:#0007;overflow:hidden}#hk .sev s u{display:block;height:100%;background:#ffd05a}
+/* birlik grupları */
+#grup{position:absolute;left:78px;bottom:44px;display:flex;gap:5px}#grup[hidden]{display:none}
+#grup button{min-height:32px;height:32px;padding:0 9px;border-radius:9px;background:#3b1645d9;font-size:13px;display:flex;align-items:center;gap:6px}
+#grup kbd{font:800 13px/20px Nunito,sans-serif;min-width:20px;text-align:center;border-radius:5px;background:var(--mari);color:#33113d;margin:0;opacity:1}#grup button.on{box-shadow:0 0 0 2px var(--mari)}#grup .yeni{background:#6b3a78d9}
+/* öğretici */
+#ders{position:absolute;left:50%;top:122px;transform:translateX(-50%);width:min(400px,calc(100% - 640px));min-width:300px;background:var(--plum);border:2px solid var(--mari);border-radius:14px;padding:10px 12px;text-align:left}#ders[hidden]{display:none}
+#ders p{margin:0 0 8px;font:700 16px/1.35 Nunito,sans-serif}#ders p b{color:#ffd05a}#ders div{display:flex;align-items:center;gap:6px}#ders i{flex:1;font:800 13px/1 Nunito,sans-serif;color:#e9cfee;font-style:normal}
+#ders button{min-height:32px;height:32px;padding:0 10px;font-size:13px;background:#6b3a78}
+/* ses ayarı, rekorlar */
+#ayar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}#ayar label{display:flex;align-items:center;gap:8px;font:800 15px Nunito,sans-serif}#ayar input{width:150px;accent-color:var(--mari)}#ayar button{min-height:38px;padding:0 14px;background:#6b3a78;font-size:14px}#ayar #dayanB2{background:var(--pink)}#ayar [hidden]{display:none}
+.rek{width:100%;border-collapse:collapse;margin:0 0 12px;font:700 15px/1.3 Nunito,sans-serif}.rek caption{font:800 20px 'Baloo 2',Impact,sans-serif;margin-bottom:4px}.rek th,.rek td{padding:5px 8px;text-align:right;border-top:1px solid #ffffff2e;font-variant-numeric:tabular-nums}.rek th:first-child,.rek td:first-child,.rek th:nth-child(5),.rek td:nth-child(5){text-align:left}.rek tr.bu td{background:#ffb52e33}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="ov"></canvas>
 <div id="hud" hidden><button id="gec">Kutlamayı geç</button>
@@ -89,7 +120,7 @@ details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}d
  <canvas id="map" aria-label="Küçük harita"></canvas>
  <div id="opts"><button id="auto"></button><button id="snd"></button><button id="mus"></button><button id="stop">Duraklat</button></div>
  <div id="heroes"></div><div id="banner"></div><div id="toast" role="status"></div>
- <div id="panel"></div><div id="skills"></div><div id="birlik" role="status" hidden></div><div id="box"></div>
+ <div id="panel"></div><div id="skills"></div><div id="birlik" role="status" hidden></div><div id="box"></div><div id="grup" hidden></div><div id="ders" role="status" hidden></div>
 </div>
 <section class="scr" id="intro"><div><h1 class="logo" aria-label="De Kadas Family Adventure"><svg viewBox="0 0 980 226" aria-hidden="true"><defs>
 <linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fffbe8"/><stop offset=".55" stop-color="#ffd76a"/><stop offset="1" stop-color="#ff8a1c"/></linearGradient>
@@ -115,7 +146,7 @@ details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}d
  <li>Sol tık: yalnız seçer. Karaktere, birliğe veya binaya tıkla. Boş yere tıklarsan seçim kalkar.</li>
  <li>Sağ tık: seçtiklerini yönetir. Yere tıklarsan oraya ilerler, yolda düşman çıkarsa savaşır. Düşmana tıklarsan ona saldırır.</li>
  <li>Geri çekilme: savaşırken düşmandan uzak bir yere sağ tıkla.</li>
- <li>Yetenekler: karaktere tıklayınca sol altta açılır. Tıkladığın yetenek, karakterin o an saldırdığı hedefe (kırmızı ok) gider.</li>
+ <li>Yetenekler: karaktere tıklayınca sol üstteki fotoğrafının altında açılır. Tıkladığın yetenek, karakterin o an saldırdığı hedefe (kırmızı ok) gider.</li>
  <li>Sol tuşla sürükle: birden fazla birlik seç. Birliğe çift tıkla: aynı türün hepsini seç (bütün okçular gibi). Kaç asker seçtiğin sol altta yazar. Esc: seçimi bırak.</li>
  <li>Askerler kendiliğinden saldırır: kılıçlı, mızraklı ve süvari 4 m yakındaki düşmana. Okçu ve yeniçeri, 10 m yakına giren düşmana yerinden ateş eder; yeniçeri düşman 2 m yakınına gelince kılıcını çeker. Efe Mert ya da Yağmur yakınlarında (5 m, okçu ve yeniçeriler 8 m) savaşırsa onlar da katılır. Vurulan birlik karşılık verir. Uzaktakine saldırtmak için düşmana sağ tıkla.</li>
  <li>Toplu ilerlerken düzen: önde ortada Efe Mert ve Yağmur, sonra mızrakçılar, süvariler, kılıçlılar, yeniçeriler, en arkada okçular.</li>
@@ -125,17 +156,17 @@ details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}d
  <li>"+" işaretli arsalara bina kur, binaya tıklayıp birlik eğit. Tapınakları tutmak gelirini artırır.</li>
  <li>Mızrak süvariyi, süvari okçuyu, okçu mızrağı yener.</li>
  <li>Yeniçeriler kışlada yetişir: uzaktaki düşmana tüfekle ateş eder, yanına gelene kılıç çeker.</li>
- <li>Pembe yetenekler bağ yetenekleridir: ilgili kahramanlar yakın olmalı.</li>
+ <li>Aile Bağı (A ya da S tuşu) dört kahramanın ortak yeteneğidir: hepsi yan yana olmalı.</li>
  <li>P tuşu ya da sağ üstteki Duraklat düğmesi oyunu durdurur. Tam ekran düğmesi oyunu bütün ekrana yayar; Esc ile çıkarsın. Orada bütün yetenekleri okuyabilirsin.</li>
- <li>Tuşlar: 1-4 kahraman, 5 ordu, 6 herkes, Q W E yetenek, R dördüncü yetenek (Efe Mert: Dönen Pala, Yağmur: Şifa Yağmuru), A S D bağ, F Aile Bağı.</li>
- <li>Son savaşta Ölüm Valisi kalkanı varken çok az yaralanır. Kalkanı Aile Bağı kırar: dört kahramanı onun yanında toplayıp F'ye bas, sonra saldır. Yerde parlayan işaretler büyü geleceğini gösterir, oradan çekil. Canı yarıya inince geri çekilip iskelet trollerle ve ikinci bir orduyla döner.</li>
+ <li>Tuşlar: 1-4 kahraman, 5 ordu, 6 herkes, Q W E R seçili karakterin yetenekleri, A ya da S Aile Bağı.</li>
+ <li>Son savaşta Ölüm Valisi kalkanı varken çok az yaralanır. Kalkanı Aile Bağı kırar: dört kahramanı onun yanında toplayıp A ya da S'ye bas, sonra saldır. Yerde parlayan işaretler büyü geleceğini gösterir, oradan çekil. Canı yarıya inince geri çekilip iskelet trollerle ve ikinci bir orduyla döner.</li>
  <li>Savaşta her hedefe aynı anda birkaç kişi vurur, kalanlar arkada sıra bekler. Kahramanın gövdesine tıklamak onu her zaman kalabalığın içinden seçer.</li>
  <li>Cehennemin Kapısı (seçmeli son bölüm): Ölüm Valisi'ni yenince oyunu bitirebilir ya da devam edebilirsin. Büyük kalenin aşağısındaki Eski Kent Merkezi'nde önce surun kuzeydeki kapısını kır. Surların üstündeki okçular 2 metre yaklaşana ya da kendilerini vurana ok atar. İçeri girince bütün iskelet ordusu üstüne gelir. Önce okçu çıkaran büyük mezarı, sonra Cehennemin Kapısı'nı kır. Kapıdan son düşman Lucifer çıkar: ateş yağdırır, gökten iner, yere alev yolları açar; canı yarıya inince öfkelenir. Yerdeki ateş çemberlerinden birliklerini kaçır. Lucifer ölünce kapı kapanır, bütün düşmanlar ölür ve kapının yerinde yeni bir Burritos de Kadas açılır. Kentteki iskeletler öncekilerden 2 kat güçlüdür. Burada düşen kahraman 4 dakika sonra büyük kaleden döner.</li>
  <li>Kent kurtulunca at arabası 2 dakikada bir Burritos de Kadas'a malzeme taşır: yemek ve altın gelir, bütün ordu iyileşir. Asker sınırı 216'ya çıkar. 10 dakika sonra son Ölüler Günü başlar; bütün düşman önce kente saldırır. Kentte herkes ölürse büyük kaleye yürürler, kale yıkılırsa kaybedersin. Birlikleri seçip G'ye basarsan yalnız seçtiklerin dizilir, böylece orduyu ikiye bölebilirsin.</li>
  <li>Yolda: tapınağı al, mağaraya sağ tıklayıp yık, kaleye ulaş. Klan birleşince sürenin dolmasını beklemeden ordunu hazırla; iskeletler ahşap kapıyı kıracak.</li>
  <li>Pazar yeri: "+" arsaya 150 altına kurulur, saniyede 2 altın kazandırır. Pazara tıklayıp iki kez büyütebilirsin: saniyede 3,5 ve 5 altın. En fazla 3 pazar kurulur.</li>
  <li>Güçlendir: binana tıkla, her binayı bir kez güçlendirebilirsin. Bina sağlamlaşır, kule daha sert ve uzağa atar, sunak daha hızlı iyileştirir. Güçlü binadan çıkan yeni askerlerin canı ve vuruşu artar, can çubukları altın rengi olur.</li>
-<li>Kaydet: K tuşuna ya da duraklatma ekranındaki Kaydet düğmesine bas, oyun tam o anda saklanır. Bölüm geçince oyun ayrıca kendiliğinden kaydedilir. İkisini de ana menüden açarsın.</li>
+<li>Kaydet: K tuşuna ya da duraklatma ekranındaki Kaydet düğmesine bas, oyun tam o anda saklanır. Bölüm geçince oyun ayrıca kendiliğinden kaydedilir. Kaydet ve çık düğmesi hem kaydeder hem ana menüye döner. İkisini de ana menüden açarsın.</li>
 <li>Kentteki Burritos de Kadas, çevresindeki yaralı askerlere taco atıp iyileştirir.</li>
  <li>Ahşap kapı: klan birleşince orduyu seçip kapıya sağ tıklarsan kapıyı sen kırarsın. Beklersen iskeletler kırıp saldırır. Köy yolunu açmak için çitin arkasındaki Korku Meleği'ni öldür (yerinden ayrılmaz; göğe yükselip pembe halkaya iner, halkadan kaç), sonra askerlerinle siyah bayrağın yanında dur.</li>
  <li>Meksika köyü: turuncu savaşçı evinden Meksikalı savaşçı yetiştir, "+" arsalara kule ve kışla kur. Ölüler Günü'nde köy meydanı düşerse kaybedersin. Sonra köy lideri Gustavo ve ordusuyla büyük kaleyi kuşatın.</li>
@@ -147,11 +178,11 @@ details{margin-top:10px;text-align:left}summary{cursor:pointer;min-height:32px}d
  <li>Büyük kale alınınca Burritos de Kadas açılır. Aşçı yetiştirip restorana yolla, kalenin önüne okçu kuleleri dik. 5 dakika sonra Ölüm Valisi dirilip daha büyük bir orduyla gelir; kale düşerse oyun biter.</li>
  <li>Oyun, klan birleşince, köyde, kuşatmadan önce, büyük kalede ve kent bölümlerinde kendini bu bilgisayara kaydeder.</li></ul></details></div>
 </section>
-<div id="pause" role="dialog" aria-modal="true" aria-label="Oyun duraklatıldı" hidden><div class="box"><div class="head"><h2>Oyun duraklatıldı</h2><button id="tabS" role="tab">Yetenekler</button><button id="tabH" role="tab">Nasıl oynanır?</button><button id="resume">Devam et</button></div><div class="body" tabindex="0"><div class="sk" id="skList"></div><div id="how" hidden></div></div></div></div>
+<div id="pause" role="dialog" aria-modal="true" aria-label="Oyun duraklatıldı" hidden><div class="box"><div class="head"><h2>Oyun duraklatıldı</h2><button id="tabS" role="tab">Yetenekler</button><button id="tabH" role="tab">Nasıl oynanır?</button><button id="resume">Devam et</button></div><div id="ayar"><label>Ses <input type="range" id="ayS" min="0" max="100" aria-label="Ses düzeyi"></label><label>Müzik <input type="range" id="ayM" min="0" max="100" aria-label="Müzik düzeyi"></label><button id="dersAc">Öğreticiyi baştan aç</button><button id="dayanB2" hidden>Dayanmayı bitir</button></div><div class="body" tabindex="0"><div class="sk" id="skList"></div><div id="how" hidden></div></div></div></div>
 <div id="sec" role="dialog" aria-modal="true" aria-label="Oyuna devam et ya da bitir" hidden><div class="card"><h2>Ölüm Valisi yenildi!</h2><p>Büyük kale güvende. İstersen zaferi burada kutla. İstersen devam et: kalenin aşağısındaki Eski Kent Merkezi'nde Cehennemin Kapısı açıldı. Kenti kurtarırsan oradan gelen malzemeyle bütün Şehitler diyarı doyacak.</p><button class="big" id="secD">Devam et: Cehennemin Kapısı</button><button class="big" id="secB">Burada bitir ve kutla</button></div></div>
-<section class="scr" id="end" hidden style="justify-content:center;gap:20px"><h1 id="endT"></h1><div class="card"><p id="endP"></p><button class="big" id="again">Yeniden oyna</button></div></section>
+<section class="scr" id="end" hidden style="justify-content:center;gap:20px"><h1 id="endT"></h1><div class="card"><p id="endP"></p><div id="rekorS" hidden></div><button class="big" id="again">Yeniden oyna</button></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="veri-1.js?v=3a7d0abf4a"></script><script src="veri-2.js?v=aeaca77ef8"></script><script src="veri-3.js?v=32a84d9d3d"></script><script src="oyun.js?v=938e6d0aa9"></script><script>
+<script src="veri-1.js?v=3421869fe4"></script><script src="veri-2.js?v=f0024a3d34"></script><script src="veri-3.js?v=e32708a0b0"></script><script src="veri-4.js?v=5cd8621155"></script><script src="veri-5.js?v=2093045f4c"></script><script src="oyun.js?v=8c2b428450"></script><script>
 // masaüstüne simge: Chrome ve Edge'de tek tuş, ötekilerde kısa tarif. Simgeden açılınca tuş çıkmaz
 (()=>{const play=document.getElementById('play');if(!play)return;
  if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
