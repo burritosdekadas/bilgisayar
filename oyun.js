@@ -817,9 +817,36 @@ function mkAudio(c){const sr=c.sampleRate,out=c.createDynamicsCompressor(),fxG=c
   if(last&&(e==4||e==6||e==7))c4.slice(1).forEach((m,i)=>src(tel(m),at+i*.016,.24,muG,1,.2));else if(e)src(tel(c4[[0,1,2,3,2,1,3,2][e]]),at+h(),.26+(e==3?.06:0),muG,1,.2);
   const m=bar.m[e];if(m){src(tel(m),at+h(),.55,muG,1,.02);if(e==0&&last){src(tel(m+1),at+E8*.5,.3,muG);src(tel(m),at+E8*.75,.34,muG)}}
   if(e==0||e==3)src(kah,at,.17,muG);if(e==2||e==6||(last&&e>4))src(cas,at+h(),.05,muG,1+R()*.05,.35);st++}
- return{c,muG,fxG,vozG,yapSes:k=>B[k]||(B[k]=[ekSes(k,{buf,nz,rg,kick,W,sr})]),tel,B,SONG,E8,src,step,fx(k,g=.5,pn=0,rt=1){const b0=B[k]||(B[k]=[ekSes(k,{buf,nz,rg,kick,W,sr})]),b=b0[R()*b0.length|0];return src(b,c.currentTime,g,fxG,rt*(.93+R()*.14),pn)},
-  tick(){if(nx<c.currentTime)nx=c.currentTime+.08;while(nx<c.currentTime+.5){step(nx);nx+=E8}},mute(){muG.gain.setTargetAtTime(sound&&music?(paused?.35:.6)*muzV:0,c.currentTime,.15);fxG.gain.setTargetAtTime(sound?.8*sesV:0,c.currentTime,.05);vozG.gain.setTargetAtTime(sesV,c.currentTime,.05)}}}
-function aud(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();AU=mkAudio(ac);ekSesHazir();setInterval(()=>{if(ac.state=='running'&&sound&&music&&!document.hidden)AU.tick()},120)}ac.resume();AU.mute()}catch(e){}}
+ // savaş müziği (Efe Mert, 27.12.2026): özgün beste. Kademe 1 çarpışma, 2 büyük savaş, 3 komutanla dövüş ve son dalga. Davul, hızlı gitar, trompet, kalın nefesli
+ const nef=(m,L,H,V)=>buf(L,d=>{const n=d.length,f=440*Math.pow(2,(m-69)/12);let p=0;for(let i=0;i<n;i++){const s=i/sr,k=i/n;p+=6.2832*f*(1+V*Math.sin(s*36)*Math.min(1,s*5)-.025*Math.exp(-s*70))/sr;const e=Math.min(1,s*60),r=.45+.55*Math.exp(-s*7);let v=0;for(let j=1;j<=H;j++)v+=Math.sin(p*j)/Math.pow(j,1.05)*Math.min(1,e*(1.6-j/H)*r*1.5);d[i]=v*e*Math.min(1,(1-k)*5)*(.7+.3*Math.exp(-s*6))}}),
+  TR=[67,73,79].map(m=>[m,nef(m,.62,9,.006)]),BO=[41,48].map(m=>[m,nef(m,.42,8,0)]),
+  dvl=buf(.6,d=>{kick(d,0,108,46,7.5,1.25);nz(d,0,.035,1500,350,.9)}),tek=buf(.2,d=>{nz(d,0,.13,6500,1500,1.2);rg(d,0,[310,520],42,.4)}),zil=buf(1.3,d=>{nz(d,0,1.15,14000,6000,.9)}),
+  SA=S('Am 69 0 69 71 72 0 71 69|G 71 0 71 72 74 0 72 71|F 72 0 72 74 76 0 74 72|E 71 0 68 0 71 0 76 0|Am 81 0 81 79 76 0 72 76|G 79 0 79 77 74 0 71 74|F 77 0 76 0 74 0 72 0|E 71 72 71 68 64 0 0 0'),
+  SC=S('Dm 77 0 77 76 74 0 69 74|Am 76 0 76 74 72 0 69 72|E 71 0 72 74 76 0 74 71|Am 72 0 69 0 0 0 0 0|F 72 74 76 0 77 0 76 0|G 74 76 77 0 79 0 77 0|E 80 0 76 0 80 0 83 0|E 80 0 0 76 71 0 68 0'),
+  SK3=S('E 76 0 77 76 0 74 76 0|F 77 0 79 77 0 76 77 0|G 79 0 77 0 76 0 74 0|E 76 0 0 68 71 0 76 0|Am 81 0 80 81 0 76 72 0|F 77 0 76 77 0 72 69 0|Dm 74 0 77 0 76 0 74 0|E 76 0 80 0 83 0 0 0'),
+  bos=L=>L.slice(0,4).map(b=>({k:b.k,m:[]})),SAV=[null,[...bos(SA),...SA,...SC],[...SA,...SC,...bos(SA),...SA],[...SK3,...bos(SK3),...SK3,...SC]],HZ=[E8,60/126/2,60/142/2,60/156/2];
+ // notayı istenen boyda keser; kesilmiş hâlleri saklanır, çalarken bilgisayarı yormaz
+ const KES=new Map,kes=(b,L)=>{const n=Math.min(b.length,Math.round(L*50)/50*sr|0);if(n>=b.length)return b;let q=KES.get(b);if(!q)KES.set(b,q={});if(q[n])return q[n];const o=c.createBuffer(1,n,sr),d=o.getChannelData(0),a=b.getChannelData(0),f=Math.min(n,sr*.07|0);for(let i=0;i<n;i++)d[i]=a[i]*Math.min(1,(n-i)/f);return q[n]=o};
+ const ks=(b,at,g,L,rt=1,pn=0)=>src(kes(b,(L+.06)*rt),at,g*.72,muG,rt,pn);
+ const cal=(T0,m,at,g,L,pn)=>{let t=T0[0];for(const q of T0)if(Math.abs(q[0]-m)<Math.abs(t[0]-m))t=q;ks(t[1],at,g,L,Math.pow(2,(m-t[0])/12),pn)};
+ function giris(at){ks(dvl,at,.6,.5);ks(zil,at,.16,1.1);for(const m of [45,52,57,60,64])ks(tel(m),at,.3,.8,1,.1);cal(BO,45,at,.17,.36,-.2)}
+ function bitis(at){ks(dvl,at,.5,.5);ks(zil,at,.1,1.2);[45,52,57,60,64,69].forEach((m,i)=>src(tel(m),at+i*.02,.3,muG,1,.1))}
+ function stepS(at,l){const G=SAV[l],h8=HZ[l],b=(st>>3)%G.length,bar=G[b],e=st%8,c4=CH[bar.k],h=()=>R()*.006,son=b%4==3,dol=son&&e>5,kk=c4[0]>44?c4[0]-12:c4[0];
+  // davul: düm düm-tek düm tek; üçüncü kademede her vuruşta düm
+  if(e==0||e==3||e==4||l>2&&e==6)ks(dvl,at,e%4?.34:.5,.4,1,-.05);if(e==2||e==6)ks(tek,at,.2,.15,1,.12);if(l>1||e%2)ks(tek,at+h8/2,.045+(e%2)*.035,.07,1.5,.3);if(dol)for(let i=0;i<2;i++)ks(tek,at+i*h8/2,.15+i*.05,.12,.8+i*.1,.1);
+  if(e==0&&(b%4==0||l>2&&b%2==0))ks(zil,at,.1,1);if(e%2==0)src(cas,at+h(),.045,muG,1.1,.4);
+  // gitar: dörtnala bas ve kısa akorlar
+  ks(tel(c4[0]),at,e%4?.3:.46,h8*1.1,1,-.2);if(e%2)ks(tel(c4[0]),at+h8/2,.24,h8*.6,1,-.2);
+  if(e==2||e==6||l>1&&e==5||son&&e>3)c4.slice(1).forEach((m,i)=>ks(tel(m),at+i*.007,.2,h8*1.2,1,.25));
+  if(l>1&&(e==0||e==3||e==6))cal(BO,kk,at,l>2?.17:.12,h8*(e==0?1.6:1),-.1);
+  const m=bar.m[e];if(m){let L=1;while(e+L<8&&!bar.m[e+L]&&L<4)L++;ks(tel(m),at+h(),.4,.5,1,.05);if(l>1||b>=8)cal(TR,m,at,l>2?.15:.13,h8*L*.85,.15);if(l>2)cal(TR,m-12,at,.08,h8*L*.85,-.25)}st++}
+ let sk=0,sv=0;const adim=at=>{if(sv!=sk&&(sv>sk?st%2==0:st%8==0)){const e=sk;if(!sk){st=0;giris(at)}else if(!sv){st=0;bitis(at)}else st-=st%8;sk=sv;if(!sk&&e)return HZ[0]*4}if(sk)stepS(at,sk);else step(at);return HZ[sk]};
+ return{adim,sav(l){sv=l},get savK(){return sk},c,muG,fxG,vozG,yapSes:k=>B[k]||(B[k]=[ekSes(k,{buf,nz,rg,kick,W,sr})]),tel,B,SONG,E8,src,step,fx(k,g=.5,pn=0,rt=1){const b0=B[k]||(B[k]=[ekSes(k,{buf,nz,rg,kick,W,sr})]),b=b0[R()*b0.length|0];return src(b,c.currentTime,g,fxG,rt*(.93+R()*.14),pn)},
+  tick(){if(nx<c.currentTime)nx=c.currentTime+.08;while(nx<c.currentTime+.3)nx+=adim(nx)},mute(){muG.gain.setTargetAtTime(sound&&music?(paused?.35:.6)*muzV:0,c.currentTime,.15);fxG.gain.setTargetAtTime(sound?.8*sesV:0,c.currentTime,.05);vozG.gain.setTargetAtTime(sesV,c.currentTime,.05)}}}
+// savaşın büyüklüğünü ölçer: kaç askerimiz dövüşüyor, komutan karşımızda mı. Hemen yükselir, dövüş bitince birkaç saniye bekleyip iner
+let svL=0,svA=0,svT=0,svN=0;function savOlc(dt){if(paused)return svL;let n=0,b=0;if(phase>0&&!over&&!partG){for(const u of U){if(u.b||u.hp<=0||u.hold||u.away)continue;const t=u.tg;if(!t||t.hp<=0||!t.team==!u.team||t.hold)continue;if(hyp(t.x-u.x,t.z-u.z)-t.r>u.rng+2.5)continue;n++;if(isB(u)||isB(t))b=1}}
+ svN=n;const d=(phase==3||phase==9||phase==6)&&!over&&!partG&&U.some(u=>u.team&&!u.b&&u.hp>0)?1:0,k=n<4?d:b||phase==9&&dalN>=DALGA&&n>20?3:n>28?2:1;if(k>=svL){if(k>svL&&(svA+=dt)>(svL?1.5:.5)){svL=k;svA=0}else if(k==svL)svA=0;svT=0}else{svA=0;if((svT+=dt)>(k?9:5)){svL=k;svT=0}}if(phase<1||over){svL=0}return svL}
+function aud(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();AU=mkAudio(ac);ekSesHazir();setInterval(()=>{if(ac.state=='running'&&sound&&music&&!document.hidden){AU.sav(savOlc(.12));AU.tick()}},120)}ac.resume();AU.mute()}catch(e){}}
 addEventListener('pointerdown',()=>{if(!ac)aud()});document.addEventListener('visibilitychange',()=>{if(ac)document.hidden||cikti?ac.suspend():ac.resume()});
 // savaş sesleri: kameraya uzaklığa göre kısılır, sağdan ya da soldan gelir, aynı anda çok çalmaz
 // karakter sesleri: seçilince konuşurlar (Efe Mert: Knox, Yağmur: Vera)
@@ -2408,7 +2435,7 @@ document.querySelector('#intro details ul').insertAdjacentHTML('beforeend','<li>
 function ekUi(){$('heroes').querySelectorAll('.sv').forEach(e=>{const h=hero[e.parentNode.dataset.k],t=h&&!h.away?String(h.sv||1):'';if(e.textContent!=t)e.textContent=t});
  const h=hero[focus];if(h){const n=h.sv||1;kartEl.querySelector('.sev span').textContent=n<SVM?n+'. seviye':'En üst seviye';kartEl.querySelector('.sev s u').style.width=(n<SVM?100*Math.min(1,(h.xp||0)/xpG(n)):100)+'%'}
  grupGor();gucUi();if(dayan){$('obj').textContent=phase==8?'İlk dalgaya '+dkS(Math.max(0,fin))+'. Kenti güçlendir':`Dalga ${dalN} · ${U.filter(u=>u.team&&!u.b).length+queue.length} iskelet · Kentte ${kentte().length} savunucu`;goAd()}}
-window.ek={grupYap,grupSec,dayanBasla,dayanBit,dersBasla,xpVer,svAl,ekSes,rekL,xpG,get ders(){return ders},get dayan(){return dayan},gucSec,gucBek,gucK,GUCY,hurt,get erK(){return erK},set erK(v){erK=v},erSn,cavG,taktik,surOk,skK:()=>skL,UY,uyGit,topKur,egitir,tapR,openP,PL,panB:()=>pan,surN,kaleG,kaleC,rutVer,rutYap,rutSay,rutCiz,madVer,madL,madGor,madBol,MAD,GN,ex,ACK,ENG,kare:[TX,TZ,KSR],kBina,adSec,adNe:()=>adS,ULT,ultBas,sinAdim,sinKoy:G=>{sinG=G},sinBas,sinBit,dovus,sinAdim,get sinG(){return sinG},sinTaze:()=>{sinZ=-1e9;for(const k in sinS)delete sinS[k]},svAt,bolAc,secim,finish,get bolT(){return bolT},bolBit,yilL,get ybY(){return ybY},get AU(){return AU}};
+window.ek={mkAudio,savOlc,get AU(){return AU},get svL(){return svL},get svN(){return svN},grupYap,grupSec,dayanBasla,dayanBit,dersBasla,xpVer,svAl,ekSes,rekL,xpG,get ders(){return ders},get dayan(){return dayan},gucSec,gucBek,gucK,GUCY,hurt,get erK(){return erK},set erK(v){erK=v},erSn,cavG,taktik,surOk,skK:()=>skL,UY,uyGit,topKur,egitir,tapR,openP,PL,panB:()=>pan,surN,kaleG,kaleC,rutVer,rutYap,rutSay,rutCiz,madVer,madL,madGor,madBol,MAD,GN,ex,ACK,ENG,kare:[TX,TZ,KSR],kBina,adSec,adNe:()=>adS,ULT,ultBas,sinAdim,sinKoy:G=>{sinG=G},sinBas,sinBit,dovus,sinAdim,get sinG(){return sinG},sinTaze:()=>{sinZ=-1e9;for(const k in sinS)delete sinS[k]},svAt,bolAc,secim,finish,get bolT(){return bolT},bolBit,yilL,get ybY(){return ybY},get AU(){return AU}};
 // ---------- ahşap çit ve büyük kapı: sivri kütükler, halat bağları, payandalar, fenerli ve kuru kafalı direkler, iki gözcü kulesi
 const CK=['#8a5a32','#7a4c28','#936338','#6e4526'],CD='#5b3420',HL2='#d9bd84',DMR='#3a3338';for(const c of [...CK,CD,'#a8743f','#6b4022'])AHS.add(c);
 const isikM=new T.MeshBasicMaterial({color:0xffb648});let isikT=null;
