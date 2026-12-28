@@ -1,4 +1,4 @@
-const AD='bdkpc-1',D=['./','manifest.webmanifest','ikon-192.png'];
+const AD='bdkpc-1',D=['./','manifest.webmanifest','simge-yuvarlak-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(AD).then(c=>c.addAll(D)))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!='GET'||!q.url.startsWith('http'))return;const sayfa=q.mode=='navigate';
