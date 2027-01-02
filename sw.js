@@ -1,5 +1,5 @@
 const AD='bdkpc-1',D=['./','manifest.webmanifest','simge-yuvarlak-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(AD).then(c=>c.addAll(D)))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch',e=>{const q=e.request;if(q.method!='GET'||!q.url.startsWith('http'))return;const sayfa=q.mode=='navigate';
+self.addEventListener('fetch',e=>{const q=e.request;if(q.url.includes('/bilgisayar/online/'))return;if(q.method!='GET'||!q.url.startsWith('http'))return;const sayfa=q.mode=='navigate';
  e.respondWith((sayfa?fetch(q.url,{cache:'no-cache'}):fetch(q)).then(r=>{if(r.status==200||r.type=='opaque'){const k=r.clone();e.waitUntil(caches.open(AD).then(c=>c.put(sayfa?'./':q,k).then(()=>q.url.includes('?v=')&&c.keys().then(L=>L.forEach(z=>z.url!=q.url&&z.url.split('?')[0]==q.url.split('?')[0]&&c.delete(z))))))}return r}).catch(()=>caches.open(AD).then(c=>c.match(sayfa?'./':q)).then(r=>r||Response.error())))});
